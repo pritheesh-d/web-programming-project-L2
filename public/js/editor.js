@@ -217,6 +217,14 @@ function buildSceneCard(scene, allScenes) {
       const label = document.createElement("span");
       label.textContent = `"${choice.text}" → #${choice.toSceneId} ${targetName}`;
 
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn";
+      editBtn.textContent = "Edit";
+
       const removeBtn = document.createElement("button");
       removeBtn.type = "button";
       removeBtn.className = "btn btn-danger";
@@ -233,8 +241,96 @@ function buildSceneCard(scene, allScenes) {
         }
       });
 
-      row.append(label, removeBtn);
+      actions.append(editBtn, removeBtn);
+      row.append(label, actions);
       choicesBox.appendChild(row);
+
+      const editForm = document.createElement("form");
+      editForm.className = "choice-form choice-edit-form";
+      editForm.hidden = true;
+
+      const editTextLabel = document.createElement("label");
+      editTextLabel.htmlFor = `choice-text-${choice.id}`;
+      editTextLabel.textContent = "Choice text";
+
+      const editTextInput = document.createElement("input");
+      editTextInput.id = editTextLabel.htmlFor;
+      editTextInput.type = "text";
+      editTextInput.value = choice.text;
+      editTextInput.required = true;
+
+      const editTargetLabel = document.createElement("label");
+      editTargetLabel.htmlFor = `choice-target-${choice.id}`;
+      editTargetLabel.textContent = "Destination scene";
+
+      const editTargetSelect = document.createElement("select");
+      editTargetSelect.id = editTargetLabel.htmlFor;
+      editTargetSelect.required = true;
+      for (const target of allScenes) {
+        const opt = document.createElement("option");
+        opt.value = String(target.id);
+        opt.textContent = `→ #${target.id} ${target.title}`;
+        opt.selected = target.id === choice.toSceneId;
+        editTargetSelect.appendChild(opt);
+      }
+
+      const editActions = document.createElement("div");
+      editActions.className = "actions";
+
+      const saveChoiceBtn = document.createElement("button");
+      saveChoiceBtn.type = "submit";
+      saveChoiceBtn.className = "btn btn-primary";
+      saveChoiceBtn.textContent = "Save choice";
+
+      const cancelEditBtn = document.createElement("button");
+      cancelEditBtn.type = "button";
+      cancelEditBtn.className = "btn";
+      cancelEditBtn.textContent = "Cancel";
+      cancelEditBtn.addEventListener("click", () => {
+        editForm.hidden = true;
+        row.hidden = false;
+        editTextInput.value = choice.text;
+        editTargetSelect.value = String(choice.toSceneId);
+      });
+
+      editActions.append(saveChoiceBtn, cancelEditBtn);
+      editForm.append(
+        editTextLabel,
+        editTextInput,
+        editTargetLabel,
+        editTargetSelect,
+        editActions,
+      );
+      choicesBox.appendChild(editForm);
+
+      editBtn.addEventListener("click", () => {
+        row.hidden = true;
+        editForm.hidden = false;
+        editTextInput.focus();
+      });
+
+      editForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        showError("");
+        showStatus("Saving choice...");
+        saveChoiceBtn.disabled = true;
+        try {
+          await fetchJson(`/api/choices/${choice.id}`, {
+            method: "PATCH",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              text: editTextInput.value,
+              toSceneId: Number(editTargetSelect.value),
+            }),
+          });
+          await loadStory();
+        } catch (error) {
+          showStatus("");
+          showError(error.message);
+        } finally {
+          saveChoiceBtn.disabled = false;
+        }
+      });
     }
   }
 

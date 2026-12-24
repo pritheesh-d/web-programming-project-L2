@@ -65,3 +65,24 @@
   flex: 1;
   min-width: 160px;
 }
+
+.choice-edit-form {
+  align-items: end;
+}
+
+.choice-item[hidden],
+.choice-edit-form[hidden] {
+  display: none;
+}
+
+.choice-edit-form label {
+  display: grid;
+  gap: 0.25rem;
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.choice-edit-form input,
+.choice-edit-form select {
+  min-height: 2.25rem;
+}
