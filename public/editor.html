@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Story Editor — Interactive Fiction</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/editor.css">
+    <script type="module" src="/js/editor.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">← Back to Stories</a>
+      <a id="play-story-link" class="nav-link" href="/player.html">Play this story</a>
+    </header>
+
+    <main class="container">
+      <h1 id="page-title">Story Editor</h1>
+
+      <div id="status-message" class="status-box" role="status" aria-live="polite"></div>
+      <div id="error-message" class="error-box" role="alert" hidden></div>
+
+      <!-- Publish refusal details box (Rule 3) -->
+      <section id="publish-errors" class="publish-errors" hidden>
+        <h3>Cannot Publish Story</h3>
+        <ul id="publish-error-list"></ul>
+      </section>
+
+      <!-- Story settings & Publish button -->
+      <section class="card">
+        <div class="row-between">
+          <h2>Story Details</h2>
+          <span id="story-status-badge" class="badge badge-draft">Draft</span>
+        </div>
+
+        <form id="story-form" class="stack-form">
+          <label for="edit-story-title">Title</label>
+          <input id="edit-story-title" type="text" required>
+
+          <label for="edit-story-summary">Summary</label>
+          <textarea id="edit-story-summary" rows="2"></textarea>
+
+          <label for="edit-start-scene">Start Scene</label>
+          <select id="edit-start-scene">
+            <option value="">-- Choose a start scene --</option>
+          </select>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Save Story</button>
+            <button id="publish-btn" type="button" class="btn">Publish Story</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Add new scene -->
+      <section class="card">
+        <h2>Add Scene</h2>
+        <form id="add-scene-form" class="stack-form">
+          <label for="new-scene-title">Scene Title</label>
+          <input id="new-scene-title" type="text" placeholder="e.g. The Cellar" required>
+
+          <label for="new-scene-body">Scene Text</label>
+          <textarea id="new-scene-body" rows="3" placeholder="It is dark..." required></textarea>
+
+          <div class="checkbox-row">
+            <label><input id="new-scene-start" type="checkbox"> Start scene</label>
+            <label><input id="new-scene-ending" type="checkbox"> Ending scene</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Add Scene</button>
+        </form>
+      </section>
+
+      <!-- Scenes list + inline Scene Editor -->
+      <section class="card">
+        <h2>Scenes</h2>
+        <div id="scenes-container" class="scenes-grid"></div>
+      </section>
+    </main>
+  </body>
+</html>

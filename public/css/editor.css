@@ -1,0 +1,67 @@
+/* ============================================================
+   Person A — Story & Scene Editor Styles
+   ============================================================ */
+.checkbox-row {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.publish-errors {
+  background: #fff4e5;
+  border: 1px solid #e0a96d;
+  color: #6b3b07;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.publish-errors h3 {
+  margin-top: 0;
+}
+
+.scenes-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.scene-card {
+  border: 1px solid #ddd6c8;
+  border-radius: 8px;
+  padding: 1rem;
+  background: #fcfaf6;
+}
+
+.scene-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.choices-box {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e4ddd0;
+}
+
+.choice-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+  gap: 0.5rem;
+}
+
+.choice-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.choice-form input {
+  flex: 1;
+  min-width: 160px;
+}
