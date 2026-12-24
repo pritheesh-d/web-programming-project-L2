@@ -2,17 +2,22 @@ import express from "express";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import gameRoutes from "./routes/game.js";
+import storiesRoutes from "./routes/stories.js";
 
 const app = express();
 const publicDirectory = fileURLToPath(new URL("../public/", import.meta.url));
 
 app.use(express.json());
+app.use("/api", storiesRoutes);
+
 app.use("/api", gameRoutes);
 app.use(express.static(publicDirectory));
 
 app.use((req, res) => {
   res.status(404).json({ error: "not found" });
 });
+
+
 
 app.use((error, req, res, next) => {
   if (res.headersSent) {
