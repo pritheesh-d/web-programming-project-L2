@@ -1,1 +1,176 @@
 /* Shared application styles. */
+/* ============================================================
+   Person A — Shared Base & Story List Styles
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f3efe6;
+  color: #1f1f1d;
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #ddd6c8;
+}
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: #1f1f1d;
+}
+
+.nav-link {
+  color: #2f5d50;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #ddd6c8;
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+input,
+textarea,
+select {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #c9c1b2;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #c9c1b2;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f1f1d;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #2f5d50;
+  border-color: #2f5d50;
+  color: #ffffff;
+}
+
+.btn-danger {
+  background: #9f2d2d;
+  border-color: #9f2d2d;
+  color: #ffffff;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status-box {
+  min-height: 1.4rem;
+  color: #2f5d50;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.error-box {
+  background: #fdecec;
+  border: 1px solid #e0a0a0;
+  color: #8b1e1e;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.story-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.story-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid #ece6da;
+}
+
+.actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-published {
+  background: #dff3e8;
+  color: #1c5b3a;
+}
+
+.badge-draft {
+  background: #eee7d8;
+  color: #5c5342;
+}
+
+.muted {
+  color: #666157;
+  margin: 0.3rem 0 0;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}

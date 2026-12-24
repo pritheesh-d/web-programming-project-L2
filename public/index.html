@@ -3,11 +3,57 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Interactive Fiction</title>
+    <title>Interactive Fiction — Stories</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="module" src="/js/app.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Interactive Fiction</h1>
+    <header class="topbar">
+      <a class="brand" href="/">Interactive Fiction</a>
+      <a class="nav-link" href="/player.html">Play by ID</a>
+    </header>
+
+    <main class="container">
+      <h1>Stories</h1>
+
+      <div id="status-message" class="status-box" role="status" aria-live="polite"></div>
+      <div id="error-message" class="error-box" role="alert" hidden></div>
+
+      <section class="card">
+        <h2>Create a New Story</h2>
+        <form id="create-story-form" class="stack-form">
+          <label for="story-title">Title</label>
+          <input id="story-title" name="title" type="text" placeholder="e.g. The Dark Cellar" required>
+
+          <label for="story-summary">Summary (optional)</label>
+          <textarea id="story-summary" name="summary" rows="2" placeholder="What is this story about?"></textarea>
+
+          <button type="submit" class="btn btn-primary">Create Story</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="row-between">
+          <h2>All Stories</h2>
+          <form id="filter-form" class="filter-bar">
+            <input id="search-input" type="search" placeholder="Search title...">
+            <select id="published-filter">
+              <option value="">All</option>
+              <option value="true">Published</option>
+              <option value="false">Drafts</option>
+            </select>
+            <button type="submit" class="btn">Filter</button>
+          </form>
+        </div>
+
+        <ul id="story-list" class="story-list"></ul>
+
+        <div class="pagination">
+          <button id="prev-page" type="button" class="btn">Previous</button>
+          <span id="page-info"></span>
+          <button id="next-page" type="button" class="btn">Next</button>
+        </div>
+      </section>
     </main>
   </body>
 </html>
