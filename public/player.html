@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3efe6">
+    <title>Play a story · Interactive Fiction</title>
+    <link rel="stylesheet" href="/css/player.css">
+    <script type="module" src="/js/player.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Interactive Fiction home">
+        <span class="brand-mark" aria-hidden="true">IF</span>
+        <span>Interactive Fiction</span>
+      </a>
+      <span class="topbar-note">A story shaped by you</span>
+    </header>
+
+    <main class="player-shell">
+      <section class="welcome-card" id="start-panel" aria-labelledby="welcome-title">
+        <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+        <h1 id="welcome-title">Step into a story.</h1>
+        <p class="welcome-copy">
+          Every choice opens a different path. Enter a story’s ID to begin, or
+          use a link shared with you.
+        </p>
+        <form id="start-form" class="start-form">
+          <label for="story-id">Story ID</label>
+          <div class="start-fields">
+            <input
+              id="story-id"
+              name="storyId"
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="e.g. 1"
+              required
+            >
+            <button class="button button-primary" type="submit">
+              Begin story <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="game-panel" class="game-panel" hidden aria-labelledby="scene-title">
+        <div class="game-toolbar">
+          <div>
+            <p class="eyebrow">YOUR STORY</p>
+            <p class="play-label" id="play-label"></p>
+          </div>
+          <button class="button button-quiet" id="new-story-button" type="button">
+            Start another
+          </button>
+        </div>
+
+        <div class="story-card">
+          <div class="scene-meta">
+            <span class="scene-dot" aria-hidden="true"></span>
+            <span id="scene-caption">CURRENT SCENE</span>
+          </div>
+          <h1 id="scene-title"></h1>
+          <div class="scene-body" id="scene-body"></div>
+          <div id="ending-note" class="ending-note" hidden>
+            <span aria-hidden="true">✦</span>
+            <span>This is the end of this path.</span>
+          </div>
+          <section class="choices-section" id="choices-section" aria-labelledby="choices-heading">
+            <h2 id="choices-heading">What will you do?</h2>
+            <div class="choice-list" id="choice-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+      <div id="error-message" class="error-message" role="alert" hidden></div>
+    </main>
+
+    <footer class="page-footer">
+      <span>Take your time. The next page is yours to choose.</span>
+    </footer>
+  </body>
+</html>
