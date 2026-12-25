@@ -6,7 +6,7 @@ A full-stack web application for writing, validating, and playing branching choo
 
 ## Demo Video
 
-- Video link: ` DEMO VIDEO LINK HERE OR POINT TO ./demo.mp4]`
+- Video link: ` https://drive.google.com/file/d/1NqRRWtEnNQ8rA0LWEwBm5KlEBfZiBNKT/view?usp=sharing `
 
 ## Setup and Running (From a Clean Clone)
 
